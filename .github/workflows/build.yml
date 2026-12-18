@@ -11,6 +11,7 @@ on:
       - Dockerfile
       - nginx.conf
       - tuning/**
+      - snippets/**
       - .github/workflows/**
 permissions:
   contents: read
