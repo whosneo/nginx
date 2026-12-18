@@ -3,6 +3,8 @@ FROM nginx:latest
 
 # 使用仓库内置的生产配置（含 fastcgi 缓冲、Cloudflare 真实 IP 与登录限速 zone）
 COPY nginx.conf /etc/nginx/nginx.conf
+# 公共性能调优 snippet（三台服务器共用；不放在 /etc/nginx/snippets，避免与宿主机挂载冲突）
+COPY tuning/performance.conf /etc/nginx/tuning/performance.conf
 
 # 调整 nginx 的 UID/GID（与常见宿主机用户匹配）
 RUN <<'EOF'
