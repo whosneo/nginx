@@ -12,6 +12,7 @@ on:
       - nginx.conf
       - tuning/**
       - snippets/**
+      - scripts/**
       - .github/workflows/**
 permissions:
   contents: read
@@ -26,6 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
+      - name: Refresh Cloudflare real-IP snippet
+        run: python3 scripts/generate-cloudflare-real-ip.py snippets/cloudflare-real-ip.conf
       - uses: docker/login-action@v4 
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
